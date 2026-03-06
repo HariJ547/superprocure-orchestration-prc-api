@@ -1,0 +1,31 @@
+api:
+  id: "20754829"
+  
+tms:
+  superprocure:
+    host: "tms-superprocure-sys-api-plkk5q.m98vj.sgp-s1.cloudhub.io"
+    port: "443"
+    path:
+      miroPayment: "/api/miroPayment"
+      miroPostAccount: "/api/miroPostAccount"
+      serviceEntry: "/api/serviceEntry"
+      cancelTransaction: "/api/cancelTransaction"
+      goodsReceivedNotes: "/api/goodsReceivedNotes"
+      ibd: "/api/ibd"
+      invoiceDetails: "/api/invoiceDetails"
+      requisitionCreate: "/api/requisitionCreate"
+    clientId: "8b5ba71db6234f0ea141fbc20045474b"
+    clientSecret: "0024003AdCF443aA8F8a5BDDe3927Ff0"
+
+sap:
+  superprocure:
+    host: "sap-superprocure-sys-api-plkk5q.m98vj.sgp-s1.cloudhub.io"
+    port: "443"
+    clientId: "4f890bc4a7d34a2dbcefc485337cbd0f"
+    clientSecret: "eeCc32f024A642DbAC8e331029B04d56"
+    path:
+      tripDetails: "/api/tripDetails"
+      requisitionResponse: "/api/requisitionResponse"
+      servicePo: "/api/servicePo"
+      miroPark: "/api/miroPark"
+      tracking: "/api/tracking"

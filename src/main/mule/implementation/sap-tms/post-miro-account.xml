@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="post-miro-account-impl-flow" doc:id="7f25372d-955e-47e5-8186-6f67a5b28379" >
+		<logger level="INFO" doc:name="Start Logger" doc:id="c624c9c3-33d2-401b-ae8d-c0a9410aafa5" message='#["post-miro-account-impl-flow Started"]'/>
+		<ee:transform doc:name="HTTP Details" doc:id="019a1084-574e-4fd2-89df-59a67f0029c0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="httpDetails" ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"host": Mule::p('tms.superprocure.host'),
+	"port": Mule::p('tms.superprocure.port'),
+	"method": "POST",
+	"path": Mule::p('tms.superprocure.path.miroPostAccount'),
+	"headers": {
+		"client_id": Mule::p('tms.superprocure.clientId'),
+		"client_secret": Mule::p('tms.superprocure.clientSecret')
+	}
+}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="common-https-flow" doc:id="e7ad9671-bfe7-4756-b61f-38fb513e3ff1" name="common-https-flow"/>
+		<logger level="INFO" doc:name="End Logger" doc:id="c676c656-e02d-4520-a96a-f3972414f545" message='#["post-miro-account-impl-flow Ended"]'/>
+	</sub-flow>
+</mule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<sub-flow name="common-https-flow" doc:id="14d19a63-7efd-4995-b1f0-84781bca6f59" >
+		<logger level="INFO" doc:name="Before Logger" doc:id="99118717-c3aa-4de2-bf79-485d8db4dfb9" message='#[{&#10;	"message": "Before http request ",&#10;	"content": payload&#10;}]'/>
+		<http:request doc:name="Request" doc:id="dfc22a8e-a6f3-4b09-9fd2-0329cdd0c44f" method="#[vars.httpDetails.method]" path="#[vars.httpDetails.path]" config-ref="HTTP_Request_config" responseTimeout="#[300000]">
+		</http:request>
+		<logger level="INFO" doc:name="After Logger" doc:id="65eb84e4-a943-4c5f-bcf7-ddc681127e59" message='#[{&#10;	"message": "After http request ",&#10;	"content": payload&#10;}]'/>
+	</sub-flow>
+</mule>

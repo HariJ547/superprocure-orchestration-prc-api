@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="miro-park-impl-flow" doc:id="e8e439e1-b270-49ba-8302-587297c805c7" >
+		<logger level="INFO" doc:name="Start Logger" doc:id="834bd5a7-85f8-4c42-b04c-937297d7a8fa" message='#["requisition-response-impl-flow Started"]' />
+		<ee:transform doc:name="HTTP Details" doc:id="c2e0f875-0d99-48b3-929c-1306234f0dbb" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="httpDetails" ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"host": Mule::p('sap.superprocure.host'),
+	"port": Mule::p('sap.superprocure.port'),
+	"method": "POST",
+	"path": Mule::p('sap.superprocure.path.miroPark'),
+	"headers": {
+		"client_id": Mule::p('sap.superprocure.clientId'),
+		"client_secret": Mule::p('sap.superprocure.clientSecret')
+	}
+}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="common-https-flow" doc:id="3eb70956-b9f1-42be-8ec4-459c82be3fd4" name="common-https-flow" />
+		<logger level="INFO" doc:name="End Logger" doc:id="b791ea50-95df-4702-b334-162c8a2aaa66" message='#["post-service-entry-impl-flow Ended"]' />
+	</sub-flow>
+</mule>

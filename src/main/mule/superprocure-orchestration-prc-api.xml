@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+    <flow name="superprocure-orchestration-prc-api-main">
+        <http:listener config-ref="superprocure-orchestration-prc-api-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:router config-ref="superprocure-orchestration-prc-api-config" />
+		<error-handler ref="global-error-handler" />
+    </flow>
+    <flow name="superprocure-orchestration-prc-api-console">
+        <http:listener config-ref="superprocure-orchestration-prc-api-httpListenerConfig" path="/console/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:console config-ref="superprocure-orchestration-prc-api-config" />
+    </flow>
+    <flow name="post:\cancelTransaction:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="PostgreSQL Foreign Data Wrapper" doc:id="92346a70-6aef-46f3-a06a-9a88ef222efc" name="post-cancel-transactions-impl-flow"/>
+    </flow>
+    <flow name="post:\goodsReceivedNotes:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-goods-received-notes-impl-flow" doc:id="ca47b5ff-500d-41ab-9b8f-129e8cf705c0" name="post-goods-received-notes-impl-flow"/>
+    </flow>
+    <flow name="post:\ibd:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-ibd-impl-flow" doc:id="de476bc7-c5f0-4eef-84bd-a2c575248241" name="post-ibd-impl-flow"/>
+    </flow>
+    <flow name="post:\invoiceDetails:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-invoice-details-impl-flow" doc:id="444cbf7e-6ead-4de1-ab2c-73711925be8f" name="post-invoice-details-impl-flow"/>
+    </flow>
+    <flow name="post:\miroPark:superprocure-orchestration-prc-api-config">
+		<flow-ref doc:name="miro-park-impl-flow" doc:id="29f3304b-f909-47a8-a195-903e4cab46ac" name="miro-park-impl-flow"/>
+    </flow>
+    <flow name="post:\miroPayment:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-miro-payment-impl-flow" doc:id="e92ba4da-fc47-4f5d-8411-6afc54075d90" name="post-miro-payment-impl-flow"/>
+    </flow>
+    <flow name="post:\miroPostAccount:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-miro-account-impl-flow" doc:id="6c6cfd96-c2d0-43ff-9126-9cfc2dda014c" name="post-miro-account-impl-flow"/>
+    </flow>
+    <flow name="post:\requisitionCreate:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-requisition-create-impl-flow" doc:id="e5952316-e8d6-44c4-822b-0c6c39a7d7b3" name="post-requisition-create-impl-flow"/>
+    </flow>
+    <flow name="post:\requisitionResponse:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="requisition-response-flow" doc:id="61ff5ac0-65a1-4e20-9878-6b53fdc3f8a4" name="requisition-response-flow"/>
+    </flow>
+    <flow name="post:\serviceEntry:application\json:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="post-service-entry-impl-flow" doc:id="2029b9ea-c342-4c1a-a6d4-db344f5654b9" name="post-service-entry-impl-flow"/>
+		<error-handler ref="global-error-handler" />
+    </flow>
+    <flow name="post:\servicePO:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="service-po-impl-flow" doc:id="433bfb92-84a4-41e4-b5a3-2e4a869a1523" name="service-po-impl-flow"/>
+    </flow>
+    <flow name="post:\tracking:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="tracking-impl-flow" doc:id="50719d75-fbc1-4658-91fa-d6531d3692f4" name="tracking-impl-flow"/>
+    </flow>
+    <flow name="post:\tripDetails:superprocure-orchestration-prc-api-config">
+        <flow-ref doc:name="trip-details-impl-flow" doc:id="6801d685-de41-4a83-bd24-aa86f72d1a69" name="trip-details-impl-flow"/>
+    </flow>
+</mule>
